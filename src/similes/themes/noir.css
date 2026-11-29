@@ -1,0 +1,19 @@
+.slide {
+  --tok-keyword: #8b1e1e; --tok-string: #2f6b3a; --tok-comment: #7a7266; --tok-name: #1d4f91; --tok-number: #a0522d;
+  --photo-filter: grayscale(1) contrast(1.25) brightness(.85); --photo-tint: #e2b04a; --photo-blend: multiply;
+  --bg: #0f1d2b; --fg: #f1e9da; --muted: #a8b3bf; --accent: #e2b04a;
+  --title-font: "DM Serif Display", serif; --title-weight: 400;
+  --body-font: "Source Serif 4", serif; --label-font: "Courier Prime", monospace;
+  --code-font: "Courier Prime", monospace; --code-bg: #f1e9da; --code-fg: #0f1d2b;
+  background:
+    radial-gradient(ellipse 70% 55% at 75% 15%, rgba(226,176,74,.18), transparent 70%),
+    repeating-linear-gradient(100deg, transparent 0 46px, rgba(0,0,0,.25) 46px 70px),
+    var(--bg);
+}
+.slide::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .18; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.label::before { content: "Case file · "; color: var(--muted); }
+.slide:lang(es) .label::before { content: "Expediente · "; }
+.code { box-shadow: 8px 8px 0 rgba(0,0,0,.4); transform: rotate(-1deg); }

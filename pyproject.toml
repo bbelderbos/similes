@@ -1,0 +1,31 @@
+[project]
+name = "similes"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Bob Belderbos", email = "bobbelderbos@gmail.com" }
+]
+requires-python = ">=3.15"
+dependencies = [
+    "jinja2>=3.1.6",
+    "playwright>=1.65.2",
+    "pydantic>=2.14.4",
+    "pygments>=2.21.0",
+    "typer>=0.29.3",
+]
+
+[project.scripts]
+similes = "similes:main"
+
+[build-system]
+requires = ["uv_build>=0.12.22,<0.13.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pillow>=13.0.0",
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+    "ty>=0.0.111",
+]

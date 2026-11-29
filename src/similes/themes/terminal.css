@@ -1,0 +1,17 @@
+.slide {
+  --tok-keyword: #ff79c6; --tok-string: #f1fa8c; --tok-comment: #5c7a62; --tok-name: #8be9fd; --tok-number: #bd93f9;
+  --photo-filter: grayscale(1) contrast(1.4) brightness(.8); --photo-tint: #3dff7a; --photo-blend: multiply;
+  --bg: #0a0d0a; --fg: #d7ffd9; --muted: #7fa886; --accent: #3dff7a;
+  --title-font: "JetBrains Mono", monospace; --title-weight: 800;
+  --body-font: "JetBrains Mono", monospace; --label-font: "JetBrains Mono", monospace;
+  --code-font: "JetBrains Mono", monospace; --code-bg: #121a13; --code-fg: #3dff7a;
+  --code-border: 1px solid #2c4a31;
+  background: repeating-linear-gradient(0deg, rgba(255,255,255,.025) 0 2px, transparent 2px 4px), var(--bg);
+}
+.title { font-size: 68px; line-height: 1.15; }
+.slide.simile .title, .slide.hook .title { font-size: 76px; }
+.slide.mapping .title { font-size: 60px; }
+.body { font-size: 34px; }
+.label { text-transform: none; letter-spacing: 0; }
+.label::before { content: "$ cat "; color: var(--muted); }
+.title::after { content: "▋"; color: var(--accent); margin-left: 12px; }

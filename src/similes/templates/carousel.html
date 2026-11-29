@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="{{ simile.lang }}">
+<head>
+<meta charset="utf-8">
+<title>{{ simile.concept }}</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+@page { size: 1080px 1350px; margin: 0; }
+body { background: #111; }
+.slide {
+  position: relative; width: 1080px; height: 1350px; overflow: hidden;
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 120px 100px; page-break-after: always; break-after: page;
+  background: var(--bg); color: var(--fg); font-family: var(--body-font);
+}
+.label { font-family: var(--label-font); font-size: 30px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin-bottom: 40px; }
+.title { font-family: var(--title-font); font-weight: var(--title-weight, 700); font-size: 80px; line-height: 1.08; }
+.slide.simile .title, .slide.hook .title { font-size: 96px; }
+.slide.mapping .title { font-size: 72px; }
+.slide.breaks .title { font-size: 64px; line-height: 1.2; }
+.body { margin-top: 40px; font-size: 40px; line-height: 1.4; color: var(--muted); }
+.code { margin-top: 48px; padding: 36px 40px; font-family: var(--code-font); font-size: 32px; line-height: 1.4; white-space: pre-wrap; background: var(--code-bg); color: var(--code-fg); border: var(--code-border, none); border-radius: var(--radius, 0); }
+.footer { position: absolute; left: 100px; right: 100px; bottom: 64px; display: flex; justify-content: space-between; font-family: var(--label-font); font-size: 24px; color: var(--muted); letter-spacing: .08em; }
+.slide.cta .title { color: var(--accent); }
+.photo { position: relative; flex: none; height: 560px; margin: -20px 0 56px; border-radius: var(--radius, 0); overflow: hidden; isolation: isolate; }
+.photo::before { content: ""; position: absolute; inset: 0; background: var(--photo) center / cover; filter: var(--photo-filter, none); }
+.photo::after { content: ""; position: absolute; inset: 0; background: var(--photo-tint, transparent); mix-blend-mode: var(--photo-blend, normal); }
+.slide:has(.photo):is(.hook, .simile) .title { font-size: 68px; }
+.diagram { display: grid; grid-template-columns: 1fr 96px 1fr; align-items: stretch; }
+.card { padding: 32px 34px; border: var(--card-border, 3px solid) var(--muted); border-radius: var(--radius, 0); background: var(--card-bg, transparent); display: flex; flex-direction: column; gap: 18px; }
+.card.to { border-color: var(--accent); }
+.card-label { font-family: var(--label-font); font-size: 24px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.card.to .card-label { color: var(--accent); }
+.card-text { font-family: var(--title-font); font-weight: var(--title-weight, 700); font-size: 52px; line-height: 1.1; }
+.link { align-self: center; width: 96px; height: 48px; stroke: var(--accent); stroke-width: 5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.glyph { position: absolute; right: 80px; top: -60px; font-family: var(--title-font); font-size: 520px; line-height: 1; color: var(--accent); opacity: .22; pointer-events: none; }
+.broken { display: grid; grid-template-columns: 1fr 140px 1fr; align-items: stretch; margin-bottom: 28px; font-family: var(--label-font); font-size: 26px; letter-spacing: .1em; text-transform: uppercase; }
+.broken span { padding: 16px 24px; border: var(--card-border, 3px solid) var(--muted); border-radius: var(--radius, 0); color: var(--muted); }
+.broken span:last-child { border-color: var(--accent); color: var(--accent); }
+.broken .link { width: 140px; height: 70px; }
+.slide.takeaway .title { font-size: 64px; }
+.map { margin-top: 56px; display: grid; grid-template-columns: 1fr 64px 1fr; align-items: center; column-gap: 16px; row-gap: 18px; font-size: 30px; line-height: 1.25; }
+.map-row { display: contents; }
+.map-head { font-family: var(--label-font); font-size: 22px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); align-self: end; padding-bottom: 6px; border-bottom: 2px solid var(--muted); }
+.map-head:nth-child(2) { border-color: transparent; }
+.map-head.to { color: var(--accent); border-color: var(--accent); }
+.map .from { color: var(--muted); }
+.map .link { width: 64px; height: 28px; stroke-width: 4; }
+.code .k, .code .kd, .code .kn, .code .kr, .code .kt, .code .ow { color: var(--tok-keyword); }
+.code .s, .code .s1, .code .s2, .code .sa, .code .sd, .code .si, .code .se { color: var(--tok-string); }
+.code .c, .code .c1, .code .cm, .code .cs { color: var(--tok-comment); font-style: italic; }
+.code .nf, .code .fm, .code .nd, .code .nc, .code .bp, .code .nb { color: var(--tok-name); }
+.code .m, .code .mi, .code .mf, .code .kc { color: var(--tok-number); }
+</style>
+<style>
+/* look: {{ look }} */
+{{ css | safe }}
+</style>
+</head>
+<body>
+{% macro arrow(broken=false) -%}
+<svg class="link" viewBox="0 0 96 48">{% if broken %}<path d="M4 24 H38 M58 24 H80"/><path d="M42 12 L54 36"/>{% else %}<path d="M4 24 H86"/>{% endif %}<path d="M72 10 L90 24 L72 38"/></svg>
+{%- endmacro %}
+{% for slide in slides %}
+<section class="slide {{ slide.kind }}">
+  {% if image and slide.kind in ("hook", "simile") %}<div class="photo" style="--photo: url('{{ image }}')"></div>{% endif %}
+  {% if slide.kind == "simile" and not image %}<div class="glyph">“</div>{% endif %}
+  <div class="label">{{ slide.label }}</div>
+  {% if slide.kind == "breaks" %}
+  <div class="broken"><span>{{ simile.source_world }}</span>{{ arrow(broken=true) }}<span>{{ simile.concept }}</span></div>
+  {% endif %}
+  {% if slide.kind == "mapping" %}
+  <div class="diagram">
+    <div class="card from"><div class="card-label">{{ simile.source_world }}</div><div class="card-text">{{ slide.source }}</div></div>
+    {{ arrow() }}
+    <div class="card to"><div class="card-label">{{ simile.concept }}</div><div class="card-text">{{ slide.target }}</div></div>
+  </div>
+  {% else %}
+  <div class="title">{{ slide.title }}</div>
+  {% endif %}
+  {% if slide.pairs %}
+  <div class="map">
+    <div class="map-head">{{ simile.source_world }}</div><div class="map-head"></div><div class="map-head to">{{ simile.concept }}</div>
+    {% for source, target in slide.pairs %}
+    <div class="map-row"><div class="from">{{ source }}</div>{{ arrow() }}<div class="to">{{ target }}</div></div>
+    {% endfor %}
+  </div>
+  {% endif %}
+  {% if slide.body %}<div class="body">{{ slide.body }}</div>{% endif %}
+  {% if slide.code %}<pre class="code">{{ slide.code | highlight(simile.code_lang) }}</pre>{% endif %}
+  <div class="footer"><span>{{ simile.concept }}</span><span>{{ loop.index }} / {{ slides | length }}</span></div>
+</section>
+{% endfor %}
+</body>
+</html>

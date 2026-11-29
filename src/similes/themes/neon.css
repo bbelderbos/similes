@@ -1,0 +1,17 @@
+.slide {
+  --tok-keyword: #ff4fd8; --tok-string: #7dffb0; --tok-comment: #7a6f9e; --tok-name: #4fe3ff; --tok-number: #ffd166;
+  --photo-filter: grayscale(1) contrast(1.3) brightness(.9); --photo-tint: #7b2cff; --photo-blend: screen;
+  --bg: #120a24; --fg: #f4ecff; --muted: #b3a6d6; --accent: #ff4fd8;
+  --title-font: "Unbounded", sans-serif; --title-weight: 700;
+  --body-font: "Inter", sans-serif; --label-font: "JetBrains Mono", monospace;
+  --code-font: "JetBrains Mono", monospace; --code-bg: rgba(255,79,216,.07); --code-fg: #f4ecff; --code-border: 2px solid #ff4fd8;
+  --radius: 10px;
+  background:
+    linear-gradient(transparent 62%, rgba(255,79,216,.18) 62.2%, transparent 62.6%),
+    radial-gradient(ellipse 80% 50% at 50% 110%, rgba(123,44,255,.55), transparent 70%),
+    var(--bg);
+}
+.title { font-size: 70px; line-height: 1.15; text-shadow: 0 0 22px rgba(255,79,216,.55); }
+.slide.mapping .title, .slide.breaks .title { font-size: 54px; }
+.label { text-shadow: 0 0 12px var(--accent); }
+.slide.simile .title, .slide.hook .title { font-size: 66px; }

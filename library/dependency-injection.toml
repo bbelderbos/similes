@@ -1,0 +1,43 @@
+concept = "Dependency injection"
+simile = "A class that creates its own database is like an F1 driver who builds their own car."
+audience = "Python devs 1-3 years in who write classes and basic pytest tests"
+aha = "DI means passing in what a class needs instead of creating it, so tests can pass in a fake"
+source_world = "Formula 1"
+genre = "heist"
+tags = ["python", "architecture", "testing"]
+hook = "Your class creates its own database. Now every test hits prod.db."
+breaks_down = "A driver notices a wrong car in one lap. Python accepts any object and fails later. Add type hints or a Protocol."
+takeaway = "Pass dependencies in. Then a test can pass in a fake."
+
+[[mapping]]
+source = "The driver"
+target = "Your class"
+detail = "Its job is the logic, not building what it uses."
+code = '''
+class ReportService:
+    def __init__(self):
+        self.db = SqliteDB("prod.db")
+'''
+
+[[mapping]]
+source = "The car"
+target = "The dependency"
+detail = "Database, API client, clock."
+
+[[mapping]]
+source = "The team"
+target = "The caller"
+detail = "One place picks the car and hands it over."
+code = '''
+class ReportService:
+    def __init__(self, db: Database):
+        self.db = db
+'''
+
+[[mapping]]
+source = "The simulator"
+target = "A fake in tests"
+detail = "Same controls, no track. Runs in milliseconds."
+code = '''
+ReportService(InMemoryDB())
+'''

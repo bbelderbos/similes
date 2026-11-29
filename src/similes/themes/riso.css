@@ -1,0 +1,11 @@
+.slide {
+  --tok-keyword: #ff48b0; --tok-string: #0078bf; --tok-comment: #8c8a85; --tok-name: #0078bf; --tok-number: #ff48b0;
+  --photo-filter: grayscale(1) contrast(1.2); --photo-tint: #ff48b0; --photo-blend: screen;
+  --bg: #f7f2e7; --fg: #0078bf; --muted: #4a6f8a; --accent: #ff48b0;
+  --title-font: "Archivo Black", sans-serif; --title-weight: 400;
+  --body-font: "Space Mono", monospace; --label-font: "Space Mono", monospace;
+  --code-font: "Space Mono", monospace; --code-bg: rgba(0,120,191,.08); --code-fg: #0078bf;
+  background: radial-gradient(circle at 88% 92%, rgba(255,72,176,.35) 0 200px, transparent 201px), var(--bg);
+}
+.title { text-shadow: 6px 5px 0 rgba(255,72,176,.75); mix-blend-mode: multiply; }
+.body { font-size: 34px; }

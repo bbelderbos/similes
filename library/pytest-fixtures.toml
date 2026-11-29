@@ -1,0 +1,39 @@
+concept = "pytest fixtures"
+simile = "A fixture is like a heist crew's quartermaster: you list the gear, you get a fresh kit."
+audience = "Python beginners writing their first test suite (Foundations, week 4)"
+aha = "Tests shouldn't build their own setup; they name what they need and get it fresh"
+source_world = "Heist films"
+genre = "heist"
+tags = ["python", "pytest", "foundations"]
+hook = "Every test in your file starts with the same six lines of setup."
+breaks_down = "A real crew shares one kit per job. pytest gives each test its own. Use scope=\"session\" to share, and state leaks between tests."
+takeaway = "Name what the test needs. Let pytest build it fresh."
+
+[[mapping]]
+source = "The gear list"
+target = "The test's parameters"
+detail = "The test names the fixture. That's the whole request."
+code = '''
+def test_add_entry(db):
+    db.add_entry("Title", "Body")
+'''
+
+[[mapping]]
+source = "The quartermaster"
+target = "pytest"
+detail = "Finds the fixture by name and passes in the result."
+
+[[mapping]]
+source = "Gear built from gear"
+target = "Fixtures using fixtures"
+detail = "tmp_path, then db_file, then db. pytest resolves the chain."
+code = '''
+@pytest.fixture
+def db(db_file):
+    return JournalDatabase(db_file)
+'''
+
+[[mapping]]
+source = "Burning the kit"
+target = "Fresh per test"
+detail = "tmp_path is a new folder each test, deleted afterwards."

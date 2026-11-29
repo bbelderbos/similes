@@ -1,0 +1,12 @@
+.slide {
+  --tok-keyword: #b3001b; --tok-string: #1f5c2e; --tok-comment: #777; --tok-name: #1a3d7c; --tok-number: #8a4b00;
+  --photo-filter: grayscale(1) contrast(1.2); --photo-tint: #f4f1e8; --photo-blend: multiply;
+  --bg: #f4f1e8; --fg: #111; --muted: #555; --accent: #b3001b;
+  --title-font: "Playfair Display", serif; --title-weight: 800;
+  --body-font: "Source Serif 4", serif; --label-font: "Courier Prime", monospace;
+  --code-font: "Courier Prime", monospace; --code-bg: #e9e4d6; --code-fg: #111; --code-border: 1px solid #111;
+}
+.slide::before { content: ""; position: absolute; left: 100px; right: 100px; top: 96px; border-top: 6px double #111; }
+.slide::after { content: ""; position: absolute; left: 100px; right: 100px; bottom: 120px; border-top: 1px solid #111; }
+.slide.simile .title { font-style: italic; }
+.label { color: var(--fg); border-bottom: 2px solid var(--accent); align-self: flex-start; padding-bottom: 8px; }

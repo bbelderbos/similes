@@ -1,0 +1,17 @@
+.slide {
+  --tok-keyword: #ffd27f; --tok-string: #b9f2b0; --tok-comment: #a7b8ad; --tok-name: #9fd3ff; --tok-number: #ffb3c1;
+  --photo-filter: grayscale(1) contrast(1.1); --photo-tint: #2c4a3c; --photo-blend: screen;
+  --bg: #2c4a3c; --fg: #f3f1e8; --muted: #c2cdc5; --accent: #ffd27f;
+  --title-font: "Caveat", cursive; --title-weight: 600;
+  --body-font: "Patrick Hand", cursive; --label-font: "Patrick Hand", cursive;
+  --code-font: "JetBrains Mono", monospace; --code-bg: rgba(255,255,255,.06); --code-fg: #f3f1e8;
+  --code-border: 2px dashed rgba(243,241,232,.5);
+  background: radial-gradient(ellipse at 30% 20%, rgba(255,255,255,.07), transparent 60%), var(--bg);
+}
+.slide::before { content: ""; position: absolute; inset: 0; border: 34px solid #7a5434; }
+.title { font-size: 112px; line-height: 1; }
+.slide.mapping .title, .slide.breaks .title { font-size: 84px; }
+.slide.takeaway .title { font-size: 84px; }
+.label { font-size: 38px; letter-spacing: .02em; text-transform: none; }
+.body { font-size: 44px; }
+.footer { bottom: 78px; }

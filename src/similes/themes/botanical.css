@@ -1,0 +1,15 @@
+.slide {
+  --tok-keyword: #e8a3c4; --tok-string: #b8d99a; --tok-comment: #9aa592; --tok-name: #a3cfdc; --tok-number: #f0c987;
+  --photo-filter: grayscale(.4) saturate(.8); --photo-tint: #e6ebdf; --photo-blend: multiply;
+  --bg: #e6ebdf; --fg: #26352a; --muted: #5f6e5f; --accent: #7a3e5c;
+  --title-font: "Cormorant Garamond", serif; --title-weight: 600;
+  --body-font: "Lora", serif; --label-font: "Work Sans", sans-serif;
+  --code-font: "IBM Plex Mono", monospace; --code-bg: #26352a; --code-fg: #e6ebdf; --radius: 18px;
+  background:
+    radial-gradient(ellipse 40% 30% at 100% 0%, rgba(74,107,58,.22), transparent 70%),
+    radial-gradient(ellipse 35% 25% at 0% 100%, rgba(122,62,92,.15), transparent 70%),
+    var(--bg);
+}
+.title { font-size: 96px; line-height: 1.02; }
+.slide.simile .title { font-style: italic; }
+.label { font-weight: 600; }

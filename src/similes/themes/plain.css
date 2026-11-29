@@ -1,0 +1,12 @@
+.slide {
+  --tok-keyword: #ff8a65; --tok-string: #a5d6a7; --tok-comment: #8a857c; --tok-name: #82aaff; --tok-number: #f2c14e;
+  --bg: #f7f5f0; --fg: #141414; --muted: #55524c; --accent: #d1462f;
+  --title-font: "Instrument Serif", serif; --title-weight: 400;
+  --body-font: "Inter", sans-serif; --label-font: "Inter", sans-serif;
+  --code-font: "JetBrains Mono", monospace; --code-bg: #141414; --code-fg: #f7f5f0;
+  --radius: 6px;
+}
+.title { font-size: 104px; letter-spacing: -.01em; }
+.slide.simile .title { font-style: italic; font-size: 120px; }
+.label { font-weight: 600; }
+.slide::before { content: ""; position: absolute; left: 100px; top: 100px; width: 80px; height: 6px; background: var(--accent); }
