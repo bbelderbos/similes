@@ -9,6 +9,7 @@ authors = [
 requires-python = ">=3.15"
 dependencies = [
     "jinja2>=3.1.6",
+    "mcp>=2.3.0",
     "playwright>=1.65.2",
     "pydantic>=2.14.4",
     "pygments>=2.21.0",
@@ -17,6 +18,7 @@ dependencies = [
 
 [project.scripts]
 similes = "similes:main"
+similes-mcp = "similes.mcp_server:main"
 
 [build-system]
 requires = ["uv_build>=0.12.22,<0.13.0"]

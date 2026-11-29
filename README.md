@@ -8,7 +8,14 @@ uv run similes list
 uv run similes render rust-ownership --theme noir --cta "Join the Rust cohort"
 ```
 
-Create new similes with the `/simile` Claude Code skill (`.claude/skills/simile/`).
+Create new similes with the `/simile` Claude Code skill (`.claude/skills/simile/`) inside this repo, or from any MCP client:
+
+```bash
+uvx --from git+https://github.com/bbelderbos/similes playwright install chromium   # once
+claude mcp add similes -- uvx --from git+https://github.com/bbelderbos/similes similes-mcp
+```
+
+The server offers a `simile` prompt (the interview, drafting and critic flow) and four tools: `list_looks`, `genre_voice`, `validate_simile` and `render_simile` (output goes to `~/Downloads/similes/<slug>/` by default). Images in MCP mode must be absolute paths.
 
 ## Commands
 
@@ -113,4 +120,4 @@ Hook, mapping and takeaway slides of `dependency-injection` in each look. Regene
 
 Fonts are bundled in `src/similes/fonts/` (SIL Open Font License, see `LICENSES.txt`) and inlined at render time, so rendering works offline. Refetch with `uv run python scripts/fetch_fonts.py`.
 
-The generation rubric, voice rules and cliché list live in `prompts/rubric.md`; genre voices in `genres/`.
+The skill instructions live in `src/similes/prompts/simile.md` (shared by the skill and the MCP prompt). The rubric, voice rules and cliché list are in `src/similes/prompts/rubric.md`; genre voices in `src/similes/genres/`.
