@@ -1,0 +1,30 @@
+concept = "When to use a semicolon"
+simile = "A semicolon is like the coupling between two train carriages that could each roll on their own."
+audience = "Adult learners and professionals who write reports and emails and avoid semicolons"
+aha = "A semicolon joins two complete, closely related sentences; a comma alone is too weak for that job"
+source_world = "Railways"
+genre = "plain"
+tags = ["writing", "grammar"]
+hook = "You put a comma between two full sentences. Your editor marks it wrong."
+breaks_down = "Semicolons also split list items that already contain commas. Couplings have no second job like that."
+takeaway = "Two complete sentences, one idea: use a semicolon."
+
+[[mapping]]
+source = "A carriage with wheels"
+target = "A complete sentence"
+detail = "It has its own subject and verb. It stands alone."
+
+[[mapping]]
+source = "The coupling"
+target = "The semicolon"
+detail = "Strong enough to join two carriages that could roll alone."
+
+[[mapping]]
+source = "A loose rope"
+target = "A comma splice"
+detail = "Too weak for two full carriages. The sentence comes apart."
+
+[[mapping]]
+source = "Same destination"
+target = "Related ideas"
+detail = "Couple carriages going the same way. Otherwise, use a full stop."

@@ -5,7 +5,7 @@ Turn a concept into an original teaching analogy and render it as a 4:5 social c
 ```bash
 uv sync && uv run playwright install chromium   # or: just setup
 uv run similes list
-uv run similes render rust-ownership --theme noir --cta "Join the Rust cohort"
+uv run similes render rust-ownership-book --theme noir --cta "Join the Rust cohort"
 ```
 
 Create new similes with the `/simile` Claude Code skill (`.claude/skills/simile/`) inside this repo, or from any MCP client:
@@ -37,7 +37,7 @@ Render exits with an error if any slide's text overflows; shorten the copy.
 
 ## Simile files
 
-`library/<slug>.toml`, validated on load. See `library/dependency-injection.toml` for a full example.
+`library/<slug>.toml`, validated on load. See `library/rust-ownership-book.toml` for a full example with code.
 
 | Field | Notes |
 |---|---|
@@ -55,7 +55,7 @@ Render exits with an error if any slide's text overflows; shorten the copy.
 
 ## Looks
 
-Hook, mapping and takeaway slides of `dependency-injection` in each look. Regenerate with `uv run python scripts/gallery.py [slug]`.
+Hook, mapping and takeaway slides of `rust-ownership-book` in each look. Regenerate with `uv run python scripts/gallery.py [slug]`.
 
 **plain**
 

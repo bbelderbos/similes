@@ -11,11 +11,11 @@ from similes.models import Look
 from similes.render import render_files
 
 ROOT = Path(__file__).parent.parent
-SLIDES = (1, 3, 8)
+SLIDES = (0, 2, -1)  # hook, first mapping, takeaway
 WIDTH, HEIGHT = 360, 450
 
 
-def main(slug: str = "dependency-injection") -> None:
+def main(slug: str = "rust-ownership-book") -> None:
     out = ROOT / "docs" / "looks"
     out.mkdir(parents=True, exist_ok=True)
     simile = load_simile(ROOT / "library", slug)
@@ -26,7 +26,7 @@ def main(slug: str = "dependency-injection") -> None:
             ]
             strip = Image.new("RGB", (WIDTH * len(SLIDES), HEIGHT))
             for i, n in enumerate(SLIDES):
-                slide = Image.open(pngs[n - 1]).resize(
+                slide = Image.open(pngs[n]).resize(
                     (WIDTH, HEIGHT), Image.Resampling.LANCZOS
                 )
                 strip.paste(slide, (i * WIDTH, 0))

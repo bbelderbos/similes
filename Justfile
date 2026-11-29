@@ -30,7 +30,7 @@ render-all slug:
     for look in $(uv run python -c "from similes.models import Look; print(*Look)"); do uv run similes render {{slug}} --theme $look; done
 
 # Rebuild the README gallery from a simile
-gallery slug="dependency-injection":
+gallery slug="rust-ownership-book":
     uv run python scripts/gallery.py {{slug}}
 
 # Refetch the bundled Google Fonts

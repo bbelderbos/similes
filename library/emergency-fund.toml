@@ -1,0 +1,30 @@
+concept = "Emergency fund"
+simile = "An emergency fund is like the spare tyre in your boot: useless until the day it's everything."
+audience = "Adults with a steady income who have no cash buffer and put surprise bills on a credit card"
+aha = "The fund only works if it's untouched, easy to reach, and refilled after each use"
+source_world = "Driving"
+genre = "fable"
+tags = ["money", "personal-finance"]
+hook = "Once there was a driver who sold the spare tyre. Then came the nail."
+breaks_down = "A spare tyre keeps its value. Cash loses some to inflation, so keep it in an easy-access savings account."
+takeaway = "Keep it full, keep it reachable, refill it after use."
+
+[[mapping]]
+source = "The spare tyre"
+target = "Three months of costs"
+detail = "Sized to get you home, not to fund a holiday."
+
+[[mapping]]
+source = "Kept in the boot"
+target = "Easy-access account"
+detail = "Reachable today, without selling shares at a bad moment."
+
+[[mapping]]
+source = "Not for daily driving"
+target = "Not for wants"
+detail = "A sale on a new phone is not a flat tyre."
+
+[[mapping]]
+source = "Repair it straight away"
+target = "Refill after use"
+detail = "The next nail doesn't wait for your next bonus."

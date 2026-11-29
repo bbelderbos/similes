@@ -1,0 +1,30 @@
+concept = "Herd immunity"
+simile = "Herd immunity is like firebreaks in a forest: enough cleared strips and the fire burns out."
+audience = "Adults who think vaccination is only a personal choice about their own risk"
+aha = "Immune people stop the chain of spread, which protects people who can't be immunised"
+source_world = "Forest firefighting"
+genre = "expedition"
+tags = ["science", "health"]
+hook = "You're healthy, so why get vaccinated? Because the fire needs a path."
+breaks_down = "Firebreaks stay put. Immunity can fade and people travel, so the safe level differs per disease. Measles needs about 95%."
+takeaway = "Your immunity is part of someone else's firebreak."
+
+[[mapping]]
+source = "The fire"
+target = "The infection"
+detail = "It only spreads by jumping from one person to the next."
+
+[[mapping]]
+source = "Cleared strips"
+target = "Immune people"
+detail = "Nothing to burn, so the fire can't cross them."
+
+[[mapping]]
+source = "Enough firebreaks"
+target = "The threshold"
+detail = "Each fire reaches fewer trees than before, then dies out."
+
+[[mapping]]
+source = "Trees behind the breaks"
+target = "The unprotected"
+detail = "Newborns and chemo patients, safe because the fire never arrives."
