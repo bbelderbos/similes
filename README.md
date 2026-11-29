@@ -1,6 +1,6 @@
 # similes
 
-Turn a concept into an original teaching simile and render it as a 4:5 social carousel (1080×1350 PNG per slide plus a PDF for LinkedIn).
+Turn a concept into an original teaching analogy and render it as a 4:5 social carousel (1080×1350 PNG per slide plus a PDF for LinkedIn).
 
 ```bash
 uv sync && uv run playwright install chromium
