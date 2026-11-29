@@ -1,0 +1,30 @@
+concept = "Learning a new codebase"
+simile = "Reading a new codebase's docs is like my Spanish classes: I learned the grammar, not the language."
+audience = "Developers joining a new team or project who read docs for days before changing any code"
+aha = "You learn a codebase by changing it: a small real bug gives feedback the docs can't"
+source_world = "Learning Spanish"
+genre = "plain"
+tags = ["learning", "onboarding"]
+hook = "Day four at the new job. Still reading the docs, nothing shipped yet."
+breaks_down = "A trip forces you to speak all day. A codebase doesn't, so ask for a small real bug in week one."
+takeaway = "Skim the docs, then fix a small real bug."
+
+[[mapping]]
+source = "Semesters of classes"
+target = "Reading the docs"
+detail = "Useful rules, but nobody corrects you while you read."
+
+[[mapping]]
+source = "The interrail trip"
+target = "Fixing a real bug"
+detail = "Using it every day, I learned 5 to 10 times faster."
+
+[[mapping]]
+source = "Estuve vs estaba"
+target = "The team's conventions"
+detail = "Docs give the rules. Code review shows how the team uses them."
+
+[[mapping]]
+source = "Reading the newspaper"
+target = "Navigating code alone"
+detail = "After the trip, I could read parts of a Spanish newspaper."
