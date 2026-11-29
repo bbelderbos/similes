@@ -18,3 +18,4 @@ results.csv
 
 # Private product notes
 notes/
+.wrangler/
