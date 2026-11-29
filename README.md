@@ -29,7 +29,14 @@ uvx --from git+https://github.com/bbelderbos/similes python -m playwright instal
 claude mcp add similes -- uvx --from git+https://github.com/bbelderbos/similes similes-mcp
 ```
 
-The server offers a `simile` prompt (the interview, drafting and critic flow) and four tools: `list_looks`, `genre_voice`, `validate_simile` and `render_simile` (output goes to `~/Downloads/similes/<slug>/` by default). Images in MCP mode must be absolute paths.
+The server offers a `simile` prompt (the interview, drafting and critic flow) and four tools: `list_looks`, `genre_voice`, `validate_simile` and `render_simile`. Images in MCP mode must be absolute paths.
+
+To use it:
+
+1. Start the prompt with a concept. In Claude Code: `/similes:simile Rust ownership`. In Claude Desktop: pick `simile` from the + menu.
+2. Answer the interview questions, one at a time.
+3. Approve a draft. Claude validates and renders it; the PNGs and PDF go to `~/Downloads/similes/<slug>/` (created if missing; `%USERPROFILE%\Downloads\similes` on Windows).
+4. Ask for changes in plain words ("make it noir", "add a CTA: Join the cohort") and Claude re-renders.
 
 ## Commands
 
