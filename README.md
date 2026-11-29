@@ -3,7 +3,7 @@
 Turn a concept into an original teaching analogy and render it as a 4:5 social carousel (1080×1350 PNG per slide plus a PDF for LinkedIn).
 
 ```bash
-uv sync && uv run playwright install chromium
+uv sync && uv run playwright install chromium   # or: just setup
 uv run similes list
 uv run similes render rust-ownership --theme noir --cta "Join the Rust cohort"
 ```
@@ -18,6 +18,9 @@ claude mcp add similes -- uvx --from git+https://github.com/bbelderbos/similes s
 The server offers a `simile` prompt (the interview, drafting and critic flow) and four tools: `list_looks`, `genre_voice`, `validate_simile` and `render_simile` (output goes to `~/Downloads/similes/<slug>/` by default). Images in MCP mode must be absolute paths.
 
 ## Commands
+
+Common tasks are in the `Justfile` (`just` lists them: check, render, render-all, gallery, mcp, deploy).
+
 
 `similes list [--library PATH]` shows slug, genre and concept for every simile.
 
@@ -131,3 +134,7 @@ wrangler pages deploy site --project-name similes --branch main
 ```
 
 The custom domain is attached to the Pages project and needs a proxied `CNAME similes → similes.pages.dev` in the belderbos.dev zone. Images in `site/img/` are copies: re-copy from `docs/looks/` and `out/` when the gallery or example carousel changes.
+
+## License
+
+MIT. Bundled fonts are under the SIL Open Font License (`src/similes/fonts/LICENSES.txt`).
