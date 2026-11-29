@@ -2,6 +2,20 @@
 
 Turn a concept into an original teaching analogy and render it as a 4:5 social carousel (1080×1350 PNG per slide plus a PDF for LinkedIn).
 
+## Where it started
+
+A course lesson explained the repository pattern like this:
+
+> Think of a repository like a librarian. You don't need to know where books are shelved or how the catalog system works. You simply ask the librarian for a book by title, and they handle all the details. Your business logic asks the repository for data, and the repository handles whether that data comes from SQLite, PostgreSQL, or a simple dictionary in memory.
+
+A student replied:
+
+> simile is **so** helpful! hope there will be more of this in the rest of the course 😉
+
+This tool makes more of them.
+
+## Usage
+
 ```bash
 uv sync && uv run playwright install chromium   # or: just setup
 uv run similes list
