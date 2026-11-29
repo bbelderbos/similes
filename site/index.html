@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Similes: explanations people remember</title>
+<meta name="description" content="Turn a concept into an original simile and a ready-to-post carousel. One interview, about 10 minutes, built on your own experience.">
+<style>
+@font-face { font-family: "Instrument Serif"; font-weight: 400; src: url("fonts/instrument-serif-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Instrument Serif"; font-weight: 400; font-style: italic; src: url("fonts/instrument-serif-400-italic.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 400; src: url("fonts/inter-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 600; src: url("fonts/inter-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "JetBrains Mono"; font-weight: 400; src: url("fonts/jetbrains-mono-400-normal.woff2") format("woff2"); }
+
+:root { --bg: #f7f5f0; --fg: #141414; --muted: #5c5851; --line: #dcd6cb; --accent: #d1462f; --card: #fffdf9; }
+* { box-sizing: border-box; margin: 0; }
+body { background: var(--bg); color: var(--fg); font: 18px/1.6 "Inter", system-ui, sans-serif; }
+a { color: inherit; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+section { padding: 88px 0; border-top: 1px solid var(--line); }
+h1, h2 { font-family: "Instrument Serif", serif; font-weight: 400; line-height: 1.05; letter-spacing: -.01em; }
+h1 { font-size: clamp(48px, 8vw, 96px); max-width: 12ch; }
+h1 em { color: var(--accent); }
+h2 { font-size: clamp(36px, 5vw, 56px); margin-bottom: 24px; max-width: 20ch; }
+.kicker { font-size: 14px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin-bottom: 20px; }
+.lede { font-size: 22px; color: var(--muted); max-width: 40ch; margin: 28px 0 36px; }
+.buttons { display: flex; flex-wrap: wrap; gap: 14px; }
+.btn { display: inline-block; padding: 16px 26px; border-radius: 6px; font-weight: 600; text-decoration: none; border: 2px solid var(--fg); }
+.btn.primary { background: var(--fg); color: var(--bg); }
+.btn.primary:hover { background: var(--accent); border-color: var(--accent); }
+.btn.secondary:hover { border-color: var(--accent); color: var(--accent); }
+.note { font-size: 14px; color: var(--muted); margin-top: 14px; }
+
+header { padding: 28px 0; display: flex; justify-content: space-between; align-items: center; }
+.logo { font-family: "Instrument Serif", serif; font-size: 30px; text-decoration: none; }
+.logo span { color: var(--accent); }
+header nav a { font-size: 15px; color: var(--muted); margin-left: 22px; text-decoration: none; }
+.hero { padding: 48px 0 88px; display: grid; grid-template-columns: 1.1fr .9fr; gap: 56px; align-items: center; }
+.hero-art { position: relative; height: 520px; }
+.hero-art img { position: absolute; width: 300px; border-radius: 8px; box-shadow: 0 18px 40px rgba(0,0,0,.18); }
+.hero-art img:nth-child(1) { left: 0; top: 40px; transform: rotate(-5deg); }
+.hero-art img:nth-child(2) { left: 120px; top: 0; transform: rotate(3deg); z-index: 1; }
+
+.strip { display: flex; gap: 14px; overflow-x: auto; padding: 8px 0 18px; scroll-snap-type: x mandatory; }
+.strip img { width: 260px; flex: none; border-radius: 6px; scroll-snap-align: start; box-shadow: 0 6px 18px rgba(0,0,0,.12); }
+.credit { color: var(--muted); font-size: 16px; margin-bottom: 24px; max-width: 60ch; }
+
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 28px; }
+.card h3 { font-size: 19px; margin-bottom: 8px; }
+.card p { color: var(--muted); font-size: 16px; }
+.steps { counter-reset: step; }
+.steps .card h3::before { counter-increment: step; content: counter(step) ". "; color: var(--accent); }
+
+.compare { width: 100%; border-collapse: collapse; font-size: 16px; }
+.compare th, .compare td { text-align: left; padding: 14px 16px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.compare th { font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.compare td:last-child { font-weight: 600; }
+
+.looks { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+.looks figure { margin: 0; }
+.looks img { width: 100%; border-radius: 6px; display: block; }
+.looks figcaption { font: 13px "JetBrains Mono", monospace; color: var(--muted); margin-top: 6px; }
+
+.offer { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+.price { font-family: "Instrument Serif", serif; font-size: 88px; line-height: 1; }
+.price small { font: 600 16px "Inter", sans-serif; color: var(--muted); margin-left: 8px; }
+.features { list-style: none; padding: 0; }
+.features li { padding: 16px 0; border-bottom: 1px solid var(--line); }
+.features strong { display: block; }
+.features span { color: var(--muted); font-size: 16px; }
+.guarantee { margin-top: 28px; padding: 22px 24px; border-left: 4px solid var(--accent); background: var(--card); }
+
+pre { background: #141414; color: #f7f5f0; padding: 22px 24px; border-radius: 8px; overflow-x: auto; font: 14px/1.6 "JetBrains Mono", monospace; margin: 20px 0 24px; }
+pre .c { color: #8a857c; }
+footer { padding: 48px 0 64px; border-top: 1px solid var(--line); color: var(--muted); font-size: 15px; }
+
+@media (max-width: 820px) {
+  .hero, .offer { grid-template-columns: 1fr; }
+  header nav a:not(:last-child) { display: none; }
+  .hero-art { height: 380px; }
+  .hero-art img { width: 210px; }
+  .hero-art img:nth-child(2) { left: 110px; }
+  .grid3, .looks { grid-template-columns: 1fr; }
+  section { padding: 64px 0; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="logo" href="#">simil<span>e</span>s</a>
+    <nav><a href="#how">How it works</a><a href="#offer">Founding offer</a><a href="https://github.com/bbelderbos/similes">GitHub</a></nav>
+  </header>
+
+  <div class="hero">
+    <div>
+      <p class="kicker">For teachers, coaches and course creators</p>
+      <h1>Explanations people <em>remember</em>.</h1>
+      <p class="lede">AI gives everyone the same flat explanation. Similes turns a concept into an original simile from your own experience, and renders it as a ready-to-post carousel. One interview, about 10 minutes.</p>
+      <div class="buttons">
+        <a class="btn primary" href="mailto:bob@belderbos.dev?subject=Similes%20waitlist&amp;body=I'd%20like%20founding%20access.%20I%20teach%3A%20">Join the waitlist</a>
+        <a class="btn secondary" href="https://github.com/bbelderbos/similes">Use it free from the CLI or MCP</a>
+      </div>
+      <p class="note">Waitlist opens an email to Bob. No account, no spam.</p>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <img src="img/carousel/rust-ownership-book-chalkboard-02.jpg" alt="">
+      <img src="img/carousel/rust-ownership-book-chalkboard-04.jpg" alt="">
+    </div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <p class="kicker">A real example</p>
+    <h2>"A Rust variable is like owning a book."</h2>
+    <p class="credit">Cohort alum Vikas explained Rust borrowing this way. Similes turned his words into 8 slides: the hook, the simile, one slide per mapping with real code, where the analogy breaks, and the takeaway. Swipe through.</p>
+    <div class="strip">
+      <img src="img/carousel/rust-ownership-book-chalkboard-01.jpg" alt="Hook: Coming from Python, Rust's ownership rules feel like a mind bend.">
+      <img src="img/carousel/rust-ownership-book-chalkboard-02.jpg" alt="Simile: A Rust variable is like owning a book.">
+      <img src="img/carousel/rust-ownership-book-chalkboard-03.jpg" alt="Lending it out maps to an immutable borrow.">
+      <img src="img/carousel/rust-ownership-book-chalkboard-04.jpg" alt="Someone writes in it maps to a mutable borrow.">
+      <img src="img/carousel/rust-ownership-book-chalkboard-05.jpg" alt="Their own copy maps to clone.">
+      <img src="img/carousel/rust-ownership-book-chalkboard-06.jpg" alt="Where the analogy breaks.">
+      <img src="img/carousel/rust-ownership-book-chalkboard-07.jpg" alt="Takeaway: Many readers or one writer.">
+      <img src="img/carousel/rust-ownership-book-chalkboard-08.jpg" alt="Call to action slide.">
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <p class="kicker">How it works</p>
+    <h2>It starts with your story, not a template.</h2>
+    <div class="grid3 steps">
+      <div class="card"><h3>Interview</h3><p>Four questions, one at a time. What should people understand, and when did you see something work like that outside the subject?</p></div>
+      <div class="card"><h3>Drafts</h3><p>Up to three similes built on what actually happened, each with a mapping and where it stops being true.</p></div>
+      <div class="card"><h3>Cliché critic</h3><p>A second AI lists the analogies everyone reaches for first. Drafts that match get cut, and so does AI-sounding prose.</p></div>
+      <div class="card"><h3>Word budgets</h3><p>Every slide has a word limit, checked before rendering. Short enough to read on a phone.</p></div>
+      <div class="card"><h3>Render</h3><p>A PDF for LinkedIn document posts and 4:5 PNGs for Instagram and Threads, in one of 16 looks.</p></div>
+      <div class="card"><h3>Your words stay</h3><p>Edits to your wording are shown side by side, so you can take yours back.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="kicker">Why not another carousel tool</p>
+    <h2>Most tools format text. This one finds the explanation.</h2>
+    <table class="compare">
+      <thead><tr><th></th><th>Typical AI carousel tool</th><th>Similes</th></tr></thead>
+      <tbody>
+        <tr><td>Starts from</td><td>A topic or your existing text</td><td>A moment from your own experience</td></tr>
+        <tr><td>Analogies</td><td>The first one the model reaches for</td><td>The first ones get listed, then cut</td></tr>
+        <tr><td>Honesty</td><td>The analogy is presented as the whole truth</td><td>A slide on where it breaks</td></tr>
+        <tr><td>Code</td><td>Screenshots or none</td><td>Syntax-highlighted snippets in the slides</td></tr>
+        <tr><td>Output</td><td>Template slides</td><td>A fixed teaching arc: hook, simile, mapping, limits, takeaway</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="kicker">16 looks</p>
+    <h2>Same simile, the look that fits your audience.</h2>
+    <div class="looks">
+      <figure><img loading="lazy" src="img/looks/plain.png" alt="plain look"><figcaption>plain</figcaption></figure>
+      <figure><img loading="lazy" src="img/looks/noir.png" alt="noir look"><figcaption>noir</figcaption></figure>
+      <figure><img loading="lazy" src="img/looks/chalkboard.png" alt="chalkboard look"><figcaption>chalkboard</figcaption></figure>
+      <figure><img loading="lazy" src="img/looks/blueprint.png" alt="blueprint look"><figcaption>blueprint</figcaption></figure>
+      <figure><img loading="lazy" src="img/looks/swiss.png" alt="swiss look"><figcaption>swiss</figcaption></figure>
+      <figure><img loading="lazy" src="img/looks/riso.png" alt="riso look"><figcaption>riso</figcaption></figure>
+      <figure><img loading="lazy" src="img/looks/newsprint.png" alt="newsprint look"><figcaption>newsprint</figcaption></figure>
+      <figure><img loading="lazy" src="img/looks/brutalist.png" alt="brutalist look"><figcaption>brutalist</figcaption></figure>
+    </div>
+    <p class="note">Plus paper, terminal, fable, heist, expedition, bauhaus, neon and botanical.</p>
+  </div>
+</section>
+
+<section id="offer">
+  <div class="wrap offer">
+    <div>
+      <p class="kicker">Founding offer (planned)</p>
+      <h2>One price. No subscription.</h2>
+      <p class="price">$49<small>one-time, first 50 founders</small></p>
+      <div class="guarantee"><strong>Risk reversal.</strong> If your first 3 carousels don't beat your median post, you get your money back.</div>
+      <div class="buttons" style="margin-top: 28px">
+        <a class="btn primary" href="mailto:bob@belderbos.dev?subject=Similes%20founding%20access&amp;body=Count%20me%20in%20for%20founding%20access.%20I%20teach%3A%20">Reserve a founding spot</a>
+      </div>
+      <p class="note">Nothing is charged yet. Tell me what you teach and which feature matters most to you.</p>
+    </div>
+    <ul class="features">
+      <li><strong>Guided web app</strong><span>The full interview, drafts, critic and render flow in your browser. No terminal or Claude account needed.</span></li>
+      <li><strong>Your brand look</strong><span>A look made from your colours, fonts and logo, so every carousel is recognisably yours.</span></li>
+      <li><strong>Simile bank</strong><span>Curated, critic-passed similes by topic to start from or remix: Python, Rust, architecture, careers, self-help.</span></li>
+      <li><strong>Performance tracking</strong><span>Log your post stats and see which similes and looks work for your audience.</span></li>
+      <li><strong>Review by Bob</strong><span>Feedback on your first 3 similes from a developer coach who teaches with them.</span></li>
+      <li><strong>English and Spanish</strong><span>Carousels in both languages.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="kicker">Developers</p>
+    <h2>Free and open source, from your terminal or any MCP client.</h2>
+    <pre><span class="c"># add the MCP server to Claude Code</span>
+claude mcp add similes -- uvx --from git+https://github.com/bbelderbos/similes similes-mcp
+
+<span class="c"># or clone and render from the CLI</span>
+uv run similes render rust-ownership-book --theme chalkboard</pre>
+    <a class="btn secondary" href="https://github.com/bbelderbos/similes">View on GitHub</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">Built by <a href="https://belderbos.dev">Bob Belderbos</a>. It started when a student reviewing a course wrote: "simile is so helpful!"</div>
+</footer>
+</body>
+</html>
