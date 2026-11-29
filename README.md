@@ -25,7 +25,7 @@ uv run similes render rust-ownership-book --theme noir --cta "Join the Rust coho
 Create new similes with the `/simile` Claude Code skill (`.claude/skills/simile/`) inside this repo, or from any MCP client:
 
 ```bash
-uvx --from git+https://github.com/bbelderbos/similes playwright install chromium   # once
+uvx --from git+https://github.com/bbelderbos/similes python -m playwright install chromium   # once
 claude mcp add similes -- uvx --from git+https://github.com/bbelderbos/similes similes-mcp
 ```
 
