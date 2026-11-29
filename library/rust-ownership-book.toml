@@ -1,0 +1,40 @@
+concept = "Rust borrowing"
+simile = "Cohort alum Vikas: \"A Rust variable is like owning a book.\""
+audience = "Python developers and scripters learning Rust"
+aha = "Many can read at once, a writer needs exclusive access, and a clone is a separate copy"
+source_world = "Owning a book"
+genre = "plain"
+code_lang = "rust"
+tags = ["rust", "cohort"]
+hook = "Coming from Python, Rust's ownership rules feel like a mind bend."
+breaks_down = "One paper book can't be read by many at once; shared borrows can. Rust also won't let you drop book while it's lent."
+takeaway = "Many readers or one writer. Clone to edit your own copy."
+
+[[mapping]]
+source = "Lending it out"
+target = "&T, immutable borrow"
+detail = "Lend it out for reading to as many people as you want."
+code = '''
+let mut book = String::from("Dune");
+let (a, b) = (&book, &book);
+println!("{a} {b}"); // both read
+'''
+
+[[mapping]]
+source = "Someone writes in it"
+target = "&mut T"
+detail = "Exclusive access. No one else can even read it until they're done."
+code = '''
+let r = &book;
+let w = &mut book; // error[E0502]
+println!("{r}");
+'''
+
+[[mapping]]
+source = "Their own copy"
+target = ".clone()"
+detail = "Their scribbles don't show up in anyone else's copy."
+code = '''
+let mut mine = book.clone();
+mine.push_str(" my notes");
+'''
