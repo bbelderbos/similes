@@ -121,3 +121,13 @@ Hook, mapping and takeaway slides of `dependency-injection` in each look. Regene
 Fonts are bundled in `src/similes/fonts/` (SIL Open Font License, see `LICENSES.txt`) and inlined at render time, so rendering works offline. Refetch with `uv run python scripts/fetch_fonts.py`.
 
 The skill instructions live in `src/similes/prompts/simile.md` (shared by the skill and the MCP prompt). The rubric, voice rules and cliché list are in `src/similes/prompts/rubric.md`; genre voices in `src/similes/genres/`.
+
+## Landing page
+
+`site/` is a static page served by Cloudflare Pages (project `similes`, direct upload, no git integration) at [similes.belderbos.dev](https://similes.belderbos.dev), falling back to `similes.pages.dev`.
+
+```bash
+wrangler pages deploy site --project-name similes --branch main
+```
+
+The custom domain is attached to the Pages project and needs a proxied `CNAME similes → similes.pages.dev` in the belderbos.dev zone. Images in `site/img/` are copies: re-copy from `docs/looks/` and `out/` when the gallery or example carousel changes.
