@@ -22,7 +22,7 @@ detail = "Reachable today, without selling shares at a bad moment."
 [[mapping]]
 source = "Not for daily driving"
 target = "Not for wants"
-detail = "A sale on a new phone is not a flat tyre."
+detail = "Car repairs and job gaps, not planned purchases."
 
 [[mapping]]
 source = "Repair it straight away"

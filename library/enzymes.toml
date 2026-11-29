@@ -1,0 +1,30 @@
+concept = "How enzymes speed up reactions"
+simile = "An enzyme is like a lower mountain pass: same two valleys, far less climbing."
+audience = "High school and adult learners studying biology or chemistry"
+aha = "Enzymes lower the activation energy, so reactions run fast without changing where they start or end"
+source_world = "Mountain crossings"
+genre = "expedition"
+tags = ["science", "biology"]
+hook = "Sugar and oxygen react, yet your sugar bowl isn't on fire. Why?"
+breaks_down = "A pass works for every traveller. An enzyme fits specific molecules and stops working when it gets too hot."
+takeaway = "Enzymes lower the climb. The start and end stay the same."
+
+[[mapping]]
+source = "The high ridge"
+target = "Activation energy"
+detail = "The climb every molecule must make before anything happens."
+
+[[mapping]]
+source = "The lower pass"
+target = "The enzyme"
+detail = "A shorter climb, so far more travellers cross each hour."
+
+[[mapping]]
+source = "Same two valleys"
+target = "Same start and end"
+detail = "Reactants, products and energy released don't change."
+
+[[mapping]]
+source = "The pass stays put"
+target = "Not used up"
+detail = "It handles molecule after molecule without being consumed."
